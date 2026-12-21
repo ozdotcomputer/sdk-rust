@@ -1,0 +1,19 @@
+name: Feature or contract change
+description: Propose an endpoint, field or behavior. Contract changes need an agreed issue before a PR.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Questions go to the Discord linked on the new-issue page.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: What you are building and what is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Proposed shape
+      description: Endpoint, fields and errors, if you have one in mind. Changes inside v1 must be additive.
