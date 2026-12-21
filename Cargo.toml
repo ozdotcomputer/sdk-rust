@@ -1,0 +1,27 @@
+[package]
+name = "oz-sdk"
+version = "0.1.0"
+edition = "2024"
+# The newest rust-version among the dependencies (sha2, icu via url).
+rust-version = "1.88"
+description = "Client for the Oz /v1 device wire: audio upload, transcripts, heartbeat and device config."
+license = "Apache-2.0"
+repository = "https://github.com/ozdotcomputer/sdk-rust"
+readme = "README.md"
+keywords = ["oz", "audio", "transcription", "client"]
+categories = ["api-bindings", "web-programming::http-client"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE", "NOTICE"]
+
+[lib]
+name = "oz_sdk"
+
+[dependencies]
+# rustls only (no OpenSSL). multipart builds the /v1/audio body.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "system-proxy", "multipart"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6.5"

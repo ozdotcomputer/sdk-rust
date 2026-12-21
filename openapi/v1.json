@@ -1,0 +1,1896 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Oz /v1 device API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/audio": {
+      "post": {
+        "tags": [
+          "DeviceV1"
+        ],
+        "operationId": "DeviceV1.audio",
+        "parameters": [],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audio chunk stored; STT scheduled asynchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioUploaded"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestProblemEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credentials are missing or not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This credential is not allowed to do that.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundProblemEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with an earlier one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictProblemEncoded"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeProblemEncoded"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The media type is not supported.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnsupportedMediaTypeProblemEncoded"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "This client version is no longer accepted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequiredProblemEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedProblemEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The runtime hit an unexpected error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalProblemEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayProblemEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is unavailable right now.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailableProblemEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "audio": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/AudioMetaEncoded"
+                  }
+                },
+                "required": [
+                  "audio",
+                  "meta"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/transcripts": {
+      "post": {
+        "tags": [
+          "DeviceV1"
+        ],
+        "operationId": "DeviceV1.transcripts",
+        "parameters": [],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Chunk stored, discarded, or found already stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptsAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestProblemEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credentials are missing or not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This credential is not allowed to do that.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundProblemEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with an earlier one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictProblemEncoded"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeProblemEncoded"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The media type is not supported.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnsupportedMediaTypeProblemEncoded"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "This client version is no longer accepted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequiredProblemEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedProblemEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The runtime hit an unexpected error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalProblemEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayProblemEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is unavailable right now.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailableProblemEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptsPayload"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/device/heartbeat": {
+      "put": {
+        "tags": [
+          "DeviceV1"
+        ],
+        "operationId": "DeviceV1.heartbeat",
+        "parameters": [],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Device presence updated from heartbeat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeartbeatAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestProblemEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credentials are missing or not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This credential is not allowed to do that.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundProblemEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with an earlier one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictProblemEncoded"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeProblemEncoded"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The media type is not supported.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnsupportedMediaTypeProblemEncoded"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "This client version is no longer accepted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequiredProblemEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedProblemEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The runtime hit an unexpected error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalProblemEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayProblemEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is unavailable right now.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailableProblemEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatPayload"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/device/config": {
+      "get": {
+        "tags": [
+          "DeviceV1"
+        ],
+        "operationId": "DeviceV1.config",
+        "parameters": [],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Device settings and group profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestProblemEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credentials are missing or not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedProblemEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This credential is not allowed to do that.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenProblemEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundProblemEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with an earlier one.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictProblemEncoded"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is too large.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadTooLargeProblemEncoded"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The media type is not supported.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnsupportedMediaTypeProblemEncoded"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "This client version is no longer accepted.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeRequiredProblemEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedProblemEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The runtime hit an unexpected error.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalProblemEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "An upstream service failed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayProblemEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is unavailable right now.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnavailableProblemEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AudioMeta": {
+        "type": "object",
+        "properties": {
+          "content_sha256": {
+            "type": "string"
+          },
+          "capture_start": {
+            "$ref": "#/components/schemas/CaptureStart"
+          },
+          "duration_ms": {
+            "type": "number"
+          },
+          "clock_synced": {
+            "type": "boolean"
+          },
+          "stream": {
+            "type": "string"
+          },
+          "device_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content_sha256",
+          "capture_start",
+          "duration_ms",
+          "clock_synced"
+        ],
+        "additionalProperties": false,
+        "description": "Audio chunk metadata"
+      },
+      "AudioMetaEncoded": {
+        "type": "string",
+        "contentMediaType": "application/json",
+        "contentSchema": {
+          "$ref": "#/components/schemas/AudioMeta"
+        }
+      },
+      "AudioUploaded": {
+        "type": "object",
+        "properties": {
+          "chunk_id": {
+            "type": "string"
+          },
+          "duplicate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "duplicate"
+        ],
+        "additionalProperties": false,
+        "description": "Audio chunk stored; STT scheduled asynchronously"
+      },
+      "BadGatewayProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "bad_gateway"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/bad_gateway"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              502
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "An upstream service failed."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "CaptureStart": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "instant"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "time_zone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "at"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "local"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "time_zone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "at",
+              "time_zone"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "Capture start as an absolute instant, or a local wall time plus an IANA zone"
+      },
+      "ConflictProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "conflict"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/conflict"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              409
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The request conflicts with an earlier one."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceConfig": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string"
+          },
+          "hostname": {
+            "type": "string"
+          },
+          "led_mode": {
+            "type": "string",
+            "enum": [
+              "doa",
+              "off",
+              "beams"
+            ]
+          },
+          "capture_window": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "speech_cut"
+            ]
+          },
+          "min_window_sec": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "max_window_sec": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "chunk_seconds": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "time_zone": {
+                "type": "string"
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "nickname": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pronouns": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "role": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "nickname",
+                    "pronouns",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "member_relations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "visitors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "relationship": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "relationship"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "outsiders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "aliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "ties": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "aliases",
+                    "ties"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "mixup_pairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "a": {
+                      "type": "string"
+                    },
+                    "b": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "a",
+                    "b"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "name",
+              "time_zone",
+              "members",
+              "member_relations",
+              "visitors",
+              "outsiders",
+              "mixup_pairs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "device_id",
+          "hostname",
+          "led_mode",
+          "capture_window",
+          "min_window_sec",
+          "max_window_sec",
+          "chunk_seconds",
+          "version",
+          "profile"
+        ],
+        "additionalProperties": false,
+        "description": "Device settings and group profile"
+      },
+      "ForbiddenProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "forbidden"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/forbidden"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              403
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "This credential is not allowed to do that."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "HeartbeatAccepted": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string"
+          },
+          "hostname": {
+            "type": "string"
+          },
+          "last_seen_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "hostname",
+          "last_seen_at"
+        ],
+        "additionalProperties": false,
+        "description": "Device presence updated from heartbeat"
+      },
+      "HeartbeatPayload": {
+        "type": "object",
+        "properties": {
+          "muted": {
+            "type": "boolean"
+          },
+          "disk_used_pct": {
+            "type": "number"
+          },
+          "disk_free_gb": {
+            "type": "number"
+          },
+          "last_chunk_age_s": {
+            "type": "number"
+          },
+          "mic_present": {
+            "type": "boolean"
+          },
+          "clock_synced": {},
+          "clock_offset_ms": {},
+          "clock_sync_age_s": {},
+          "tz": {},
+          "running": {
+            "type": "object",
+            "properties": {
+              "reported_at": {
+                "type": "string"
+              },
+              "files": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "binaries": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "watchdog": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "number"
+              },
+              "updated_age_s": {
+                "type": "number"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_action_ok": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_action_reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_action_age_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_reboot_age_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_recovered_age_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "stage",
+              "updated_age_s"
+            ],
+            "additionalProperties": false
+          },
+          "audio_retention": {
+            "type": "object",
+            "properties": {
+              "keep_hours": {
+                "type": "number"
+              },
+              "last_deleted_bytes": {
+                "type": "number"
+              },
+              "last_deleted_chunks": {
+                "type": "number"
+              },
+              "unsent_chunks": {
+                "type": "number"
+              },
+              "last_deleted_age_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "oldest_unsent_age_s": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "keep_hours",
+              "last_deleted_bytes",
+              "last_deleted_chunks",
+              "unsent_chunks"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Device status"
+      },
+      "InternalProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "not": {}
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "internal"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/internal"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              500
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The runtime hit an unexpected error."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "InvalidRequestProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_request"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "path"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/invalid_request"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              400
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The request is not valid."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "NotFoundProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "not_found"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/not_found"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              404
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The resource was not found."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "PayloadTooLargeProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "payload_too_large"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/payload_too_large"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              413
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The request body is too large."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "RateLimitedProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "rate_limited"
+            ]
+          },
+          "retry_after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/rate_limited"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              429
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "Too many requests."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "Transcriber": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "description": "Transcription vendor or engine, such as \"whisper.cpp\""
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Model name or version"
+          }
+        },
+        "required": [
+          "provider"
+        ],
+        "additionalProperties": false,
+        "description": "Engine that produced the turns. Stored for debugging and cost; never used for logic"
+      },
+      "TranscriptTurn": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "pattern": "\\S",
+            "description": "What was said. Trimmed by the runtime; must not be blank. At most 10,000 chars"
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "description": "Start, in ms from the chunk's capture_start"
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "description": "End, in ms from the chunk's capture_start. Not before start_ms"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Transcription confidence for the turn, 0 to 1"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*|[xXiI](?:-[A-Za-z0-9]{1,8})+)$",
+            "description": "BCP 47 language tag, such as \"en\" or \"pt-BR\""
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptWord"
+            },
+            "maxItems": 10000,
+            "description": "Word timings, kept as evidence"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "speech",
+              "media",
+              "noise"
+            ],
+            "description": "speech (default): a person talking. media: a TV, radio or podcast; stored and marked as heard through media. noise: not speech; dropped"
+          },
+          "speaker_label": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Chunk-scoped voice label such as \"A\" or \"spk_1\". Only says whether two turns in this chunk are the same voice. Never stored as a name"
+          },
+          "speaker_name": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Who the sender thinks spoke. A hint matched against the roster; with no match the turn stays uncertain and keeps the hint as evidence. The runtime decides identity"
+          },
+          "speaker_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Sender's confidence in speaker_name, 0 to 1"
+          }
+        },
+        "required": [
+          "text",
+          "start_ms",
+          "end_ms"
+        ],
+        "additionalProperties": false,
+        "description": "One transcribed turn. start_ms and end_ms are required; the runtime never guesses timing"
+      },
+      "TranscriptWord": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The word as transcribed"
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "description": "Start, in ms from the chunk's capture_start"
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "description": "End, in ms from the chunk's capture_start. Not before start_ms"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Transcription confidence for the word, 0 to 1"
+          }
+        },
+        "required": [
+          "text",
+          "start_ms",
+          "end_ms"
+        ],
+        "additionalProperties": false,
+        "description": "One word, with offsets in ms from the chunk's capture_start"
+      },
+      "TranscriptsAccepted": {
+        "type": "object",
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "description": "Runtime chunk id. The same for every repeat of this chunk"
+          },
+          "duplicate": {
+            "type": "boolean",
+            "description": "True when this chunk was already stored with this body; nothing new was written"
+          },
+          "appended": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Turns this request newly wrote. 0 on a duplicate; on a retry of an interrupted send, only the turns that were missing"
+          },
+          "discarded": {
+            "type": "boolean",
+            "description": "True when the chunk had no turn to store (every turn was noise). Nothing is written for it"
+          },
+          "turns_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Turns stored for this chunk. Noise turns are not stored"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "duplicate",
+          "appended",
+          "discarded",
+          "turns_count"
+        ],
+        "additionalProperties": false,
+        "description": "Chunk stored, discarded, or found already stored"
+      },
+      "TranscriptsPayload": {
+        "type": "object",
+        "properties": {
+          "capture_start": {
+            "$ref": "#/components/schemas/CaptureStart"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "description": "Length of the recording the turns came from, in ms"
+          },
+          "clock_synced": {
+            "type": "boolean",
+            "description": "False when the device clock was not synced when capture began"
+          },
+          "stream": {
+            "type": "string",
+            "description": "Derived stream label, as on /v1/audio. Missing or empty means the primary stream"
+          },
+          "device_ref": {
+            "type": "string",
+            "description": "The device's own name for the chunk. Support only"
+          },
+          "turns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptTurn"
+            },
+            "minItems": 1,
+            "maxItems": 500,
+            "description": "1 to 500 turns"
+          },
+          "transcriber": {
+            "$ref": "#/components/schemas/Transcriber"
+          }
+        },
+        "required": [
+          "capture_start",
+          "duration_ms",
+          "clock_synced",
+          "turns"
+        ],
+        "additionalProperties": false,
+        "description": "One chunk of turns transcribed by the sender. Each turn is placed at the capture_start instant + start_ms, and the chunk is filed under the runtime's local day. A capture_start the runtime cannot read, or one before 2000 or more than a day ahead, is a 400: the runtime never guesses timing. A repeat is the same device, capture_start instant and stream: with an identical body it is a duplicate, with any other body a 409. Unknown fields are ignored"
+      },
+      "UnauthorizedProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "unauthorized"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/unauthorized"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              401
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "Credentials are missing or not valid."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "UnavailableProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "unavailable"
+            ]
+          },
+          "retry_after": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/unavailable"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              503
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The service is unavailable right now."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "UnsupportedMediaTypeProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "unsupported_media_type"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/unsupported_media_type"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              415
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "The media type is not supported."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "UpgradeRequiredProblemEncoded": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "upgrade_required"
+            ]
+          },
+          "minimum_version": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://oz.computer/problems/upgrade_required"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              426
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "This client version is no longer accepted."
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "Bearer"
+      }
+    }
+  }
+}

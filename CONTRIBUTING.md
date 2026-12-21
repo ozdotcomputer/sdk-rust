@@ -41,7 +41,10 @@ Stable Rust:
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
+cargo publish --dry-run
 ```
+
+CI runs the same four commands as the `check` job.
 
 ## Questions
 
