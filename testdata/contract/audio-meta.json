@@ -1,0 +1,12 @@
+{
+  "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "capture_start": {
+    "kind": "instant",
+    "at": "2026-12-08T09:15:00.25-03:00",
+    "time_zone": "America/Sao_Paulo"
+  },
+  "duration_ms": 89750,
+  "clock_synced": true,
+  "stream": "focused_a",
+  "device_ref": "20261208_091630_00007"
+}

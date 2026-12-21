@@ -1,0 +1,21 @@
+Copied from the ozdotcomputer/sdk-effect v1.0.0 release assets
+(https://github.com/ozdotcomputer/sdk-effect/releases/tag/v1.0.0):
+
+  v1.json                                  -> openapi/v1.json
+  contract.tar.gz: fixtures/*.json         -> testdata/contract/
+
+These are the same bytes sdk-go 1.0.0 vendors.
+
+SHA-256 of each copy, to compare with the source:
+
+  85b21103365c26aba0af4975bf6ce5f2f28df100d880e2c23b0fd2ae5beb45ce  openapi/v1.json
+  c1cf24c12536b5ea371a355985cf309cdc5ecd145424f0e618ae317896b07561  testdata/contract/audio-meta.json
+  6fed44dda208f637d7128a93328ce86cffa77cd4544fb004e726206aebb10784  testdata/contract/audio-uploaded.json
+  c4a5811776f5d37cb1ef9d318fb319b19fa9cf83f8347067b68e76528704e10e  testdata/contract/transcripts-accepted.json
+  2ddec86fad87c61e6377b26f7b9aa2b64439e7a72b6188219db0d90d3df429a5  testdata/contract/transcripts-conflict.json
+  a8ceb5268d484a77de71f12d8e63845538c1e7ef05782fbe14dc9d1369b47e9e  testdata/contract/transcripts-duplicate.json
+  c66c0bb7b46e624729de0c495a01b030dbdaba584395422ec489c2972015bb32  testdata/contract/transcripts-request.json
+
+The fixtures are runtime bodies encoded through the HttpApi contract. Do not
+edit them here. Copy them again from the sdk-effect release this client
+targets.

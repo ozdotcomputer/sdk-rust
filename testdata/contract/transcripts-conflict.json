@@ -1,0 +1,7 @@
+{
+  "detail": "This device already sent this capture start and stream with a different body.",
+  "code": "conflict",
+  "type": "https://oz.computer/problems/conflict",
+  "status": 409,
+  "title": "The request conflicts with an earlier one."
+}
